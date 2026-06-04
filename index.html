@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shalini Agency — StreamKar Calculator</title>
+<meta name="application-name" content="SK Calculator"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="SK Calculator"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#c8006e"/>
+<meta name="description" content="StreamKar Salary & Commission Calculator by Shalini Agency"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="72x72"   href="icons/icon-72x72.png"/>
+<link rel="apple-touch-icon" sizes="96x96"   href="icons/icon-96x96.png"/>
+<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128x128.png"/>
+<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png"/>
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png"/>
+<link rel="shortcut icon" href="icons/favicon.ico"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --pink:      #c8006e;
+  --pink-lite: #f5007a;
+  --pink-bg:   #fff0f7;
+  --pink-mid:  #ffd6ee;
+  --deep:      #3a0025;
+  --gold:      #e8a020;
+  --green:     #00875a;
+  --blue:      #1a5cbf;
+  --purple:    #6d0ab5;
+  --gray:      #f7f2f5;
+  --border:    #e8d0de;
+  --text:      #1e0015;
+  --muted:     #7a4060;
+  --card:      #ffffff;
+  --shadow:    0 4px 32px rgba(200,0,110,0.10);
+  --radius:    16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fdf5fa;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #8b0050 0%, #c8006e 50%, #e8006a 100%);
+  padding: 26px 32px 30px;
+  position: relative;
+  overflow: visible;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.header-inner { position: relative; max-width: 900px; margin: 0 auto; overflow: visible; }
+.header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; overflow: visible; }
+.brand { overflow: visible; }
+.brand h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  display: block;
+  overflow: visible;
+}
+.brand p { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 4px; line-height: 1.4; }
+.header-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+/* ── Tabs ── */
+.tabs-wrap { background: var(--deep); overflow: visible; padding-bottom: 3px; }
+.tabs {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.tab-btn {
+  flex: 1;
+  padding: 0 8px;
+  height: 54px;
+  line-height: 1.4;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  clip-path: none;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background .2s;
+}
+.tab-btn.active {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+}
+.tab-btn.active::after { background: var(--pink-lite); }
+.tab-btn:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+/* ── Main ── */
+main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title span { font-size: 18px; }
+
+/* ── Form grid ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+input[type=number], input[type=text], select {
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--gray);
+  transition: border .2s, box-shadow .2s;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(200,0,110,0.10);
+  background: #fff;
+}
+
+/* Toggle row */
+.toggle-row { display: flex; flex-direction: column; gap: 10px; }
+.toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--gray);
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all .2s;
+}
+.toggle-item:hover { border-color: var(--pink-mid); background: var(--pink-bg); }
+.toggle-item input[type=checkbox] { display: none; }
+.toggle-switch {
+  width: 40px; height: 22px;
+  background: #ddd;
+  border-radius: 11px;
+  position: relative;
+  transition: background .2s;
+  flex-shrink: 0;
+}
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: left .2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle-item.checked .toggle-switch { background: var(--pink); }
+.toggle-item.checked .toggle-switch::after { left: 21px; }
+.toggle-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.toggle-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+/* ── Calculate Button ── */
+.calc-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-lite) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(200,0,110,0.35);
+  margin-top: 4px;
+}
+.calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,0,110,0.45); }
+.calc-btn:active { transform: translateY(0); }
+
+/* ── Result Panel ── */
+.result-panel {
+  display: none;
+  animation: slideUp .4s ease;
+}
+.result-panel.show { display: block; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-hero {
+  background: linear-gradient(135deg, var(--deep) 0%, #5a0040 100%);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+}
+.result-hero::before {
+  content: '💎';
+  position: absolute;
+  font-size: 120px;
+  opacity: 0.05;
+  top: -20px; right: -10px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.result-hero .streamer-name {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.result-hero .total-inr {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  padding: 4px 0;
+}
+.result-hero .total-usd {
+  font-size: 18px;
+  color: var(--gold);
+  margin-top: 6px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.result-hero .tier-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  border-radius: 50px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+.breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.breakdown-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 12px rgba(200,0,110,0.06);
+}
+.breakdown-card .bc-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+.breakdown-card .bc-usd { font-size: 20px; font-weight: 700; color: var(--text); }
+.breakdown-card .bc-inr { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.breakdown-card.highlight { border-color: var(--pink); background: var(--pink-bg); }
+.breakdown-card.highlight .bc-usd { color: var(--pink); }
+.breakdown-card .bc-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.eligibility-row {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.elig-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.elig-chip.ok  { background: #e6f7f0; color: var(--green); border: 1px solid #b3e8d0; }
+.elig-chip.bad { background: #fff0f0; color: #c00; border: 1px solid #ffd0d0; }
+.elig-chip.warn{ background: #fff8e6; color: var(--gold); border: 1px solid #ffe0a0; }
+
+/* ── Salary Chart Tab ── */
+.chart-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.chart-table th {
+  background: var(--deep);
+  color: #fff;
+  padding: 12px 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+.chart-table th:first-child { border-radius: 8px 0 0 0; }
+.chart-table th:last-child  { border-radius: 0 8px 0 0; }
+.chart-table td {
+  padding: 11px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.chart-table tr:nth-child(even) td { background: var(--pink-bg); }
+.chart-table tr:hover td { background: var(--pink-mid); }
+.gems-col { font-weight: 700; color: var(--pink); font-family: 'Syne', sans-serif; }
+.tier-col  { font-weight: 600; color: var(--deep); }
+.comm-col  { color: var(--blue); font-weight: 600; }
+.allow-col { color: var(--muted); }
+.bonus-col { color: var(--gold); font-weight: 600; }
+.tusd-col  { color: var(--purple); font-weight: 700; }
+.tinr-col  { color: var(--green); font-weight: 800; font-size: 15px; }
+.table-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+/* ── Agency Tab ── */
+.agency-hero {
+  background: linear-gradient(135deg, #1a0050 0%, #3a0080 100%);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.agency-hero .ah-label { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; line-height: 1.4; }
+.agency-hero .ah-total { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; color: #fff; line-height: 1.2; padding: 4px 0; }
+.agency-hero .ah-usd { font-size: 16px; color: #a0e0ff; margin-top: 6px; line-height: 1.4; }
+
+/* ── Settings Tab ── */
+.settings-row { display: flex; flex-direction: column; gap: 16px; }
+.setting-item { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--gray); border-radius: 12px; border: 1.5px solid var(--border); }
+.setting-item label { font-size: 14px; font-weight: 600; color: var(--text); }
+.setting-item .setting-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.setting-item input { width: 120px; text-align: right; }
+.save-btn {
+  padding: 13px 28px;
+  background: var(--deep);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: 0.3px;
+}
+.save-btn:hover { background: var(--pink); }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .breakdown-grid { grid-template-columns: 1fr; }
+  .result-hero .total-inr { font-size: 36px; }
+  .tab-btn { font-size: 11px; padding: 0 4px; height: 50px; letter-spacing: 0; }
+  header { padding: 18px 16px 20px; overflow: visible; }
+  main { padding: 20px 12px 60px; }
+  .brand h1 { font-size: 22px; }
+}
+
+.info-box {
+  background: var(--pink-bg);
+  border: 1px solid var(--pink-mid);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--deep);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.info-box strong { color: var(--pink); }
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #00875a 0%, #00b076 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(0,135,90,0.30);
+  margin-top: 16px;
+}
+.download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,135,90,0.40); }
+.download-btn:active { transform: translateY(0); }
+
+.disclaimer-box {
+  background: #fffbe6;
+  border: 1.5px solid #ffe08a;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #7a5c00;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.disclaimer-box strong { color: #b07800; }
+
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>💎 Shalini Agency</h1>
+        <p>StreamKar Salary & Commission Calculator</p>
+      </div>
+      <div class="header-badge">+91 9011846499</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('calculator')">🧮 Calculator</button>
+    <button class="tab-btn" onclick="switchTab('chart')">📊 Salary Chart</button>
+    <button class="tab-btn" onclick="switchTab('agency')">🏢 Agency Earnings</button>
+    <button class="tab-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════ CALCULATOR TAB -->
+<div class="tab-panel active" id="tab-calculator">
+
+  <div class="card">
+    <div class="card-title"><span>👤</span> Streamer Details</div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Streamer Name</label>
+        <input type="text" id="streamer-name" placeholder="e.g. Priya Sharma"/>
+      </div>
+      <div class="form-group">
+        <label>Actual Gems Earned</label>
+        <input type="number" id="actual-gems" placeholder="e.g. 10000000" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Bonus Gems (from activities)</label>
+        <input type="number" id="bonus-gems" placeholder="e.g. 500000" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Total Hours Streamed</label>
+        <input type="number" id="hours" placeholder="e.g. 45" min="0" step="0.5"/>
+      </div>
+      <div class="form-group">
+        <label>Valid Streaming Days</label>
+        <input type="number" id="valid-days" placeholder="e.g. 16" min="0" max="31"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🎯</span> Streamer Type & Eligibility</div>
+    <div class="toggle-row">
+      <label class="toggle-item" id="toggle-newjoiner" onclick="toggleCheck('toggle-newjoiner','is-newjoiner')">
+        <input type="checkbox" id="is-newjoiner"/>
+        <div class="toggle-switch"></div>
+        <div>
+          <div class="toggle-label">New Joiner (First Month)</div>
+          <div class="toggle-sub">Eligible for ₹15 recruiter reward + new talent bonus</div>
+        </div>
+      </label>
+      <label class="toggle-item" id="toggle-crown5" onclick="toggleCheck('toggle-crown5','is-crown5')">
+        <input type="checkbox" id="is-crown5"/>
+        <div class="toggle-switch"></div>
+        <div>
+          <div class="toggle-label">Crown Level 5 or Above</div>
+          <div class="toggle-sub">Eligible for Crown Bonus (requires 60 hrs)</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <button class="calc-btn" onclick="calculate()">Calculate Salary →</button>
+
+  <!-- Result -->
+  <div class="result-panel" id="result-panel">
+
+    <div class="result-hero">
+      <div class="streamer-name" id="res-name">Streamer</div>
+      <div class="total-inr" id="res-inr">₹0</div>
+      <div class="total-usd" id="res-usd">$0 USD</div>
+      <div class="tier-badge" id="res-tier">N1 Tier</div>
+    </div>
+
+    <div class="section-label">Eligibility Status</div>
+    <div class="eligibility-row" id="elig-row"></div>
+
+    <div class="section-label">Salary Breakdown</div>
+    <div class="breakdown-grid" id="breakdown-grid"></div>
+
+    <div class="disclaimer-box">
+      ⚠️ <strong>Disclaimer:</strong> This salary breakdown is an <strong>estimate only</strong>. Actual payout may differ based on StreamKar's official policies, platform rules, bonus eligibility verification, TDS deductions, and any policy changes made by StreamKar. Final payment is determined solely by StreamKar's system calculations. Shalini Agency is not responsible for any discrepancy between this estimate and the actual payout.
+    </div>
+
+    <button class="download-btn" onclick="downloadBreakdown()">
+      ⬇️ Download Salary Breakdown (PDF)
+    </button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ SALARY CHART TAB -->
+<div class="tab-panel" id="tab-chart">
+  <div class="info-box">
+    📌 This chart shows <strong>estimated monthly earnings</strong> at each gems milestone. Allowance requires <strong>40 hrs + 15 valid days</strong>. Bonus shown is the <strong>best possible</strong> (Crown or Talent Revenue, whichever is higher). New Talent Bonus not included here.
+  </div>
+  <div class="table-wrap">
+    <table class="chart-table" id="salary-chart-table">
+      <thead>
+        <tr>
+          <th>Gems Target</th>
+          <th>Tier</th>
+          <th>Gems Comm ($)</th>
+          <th>Allowance ($)</th>
+          <th>Best Bonus ($)</th>
+          <th>Total (USD)</th>
+          <th>Total (INR)</th>
+        </tr>
+      </thead>
+      <tbody id="chart-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ AGENCY TAB -->
+<div class="tab-panel" id="tab-agency">
+
+  <div class="card">
+    <div class="card-title"><span>🏢</span> Agency Commission Calculator</div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Streamer Name (optional)</label>
+        <input type="text" id="ag-streamer-name" placeholder="e.g. Priya Sharma"/>
+      </div>
+      <div class="form-group">
+        <label>Actual Gems Earned by Streamer</label>
+        <input type="number" id="ag-gems" placeholder="e.g. 10000000" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Hours Streamed</label>
+        <input type="number" id="ag-hours" placeholder="e.g. 45" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Valid Days</label>
+        <input type="number" id="ag-days" placeholder="e.g. 16" min="0"/>
+      </div>
+    </div>
+    <div class="toggle-row" style="margin-top:14px">
+      <label class="toggle-item" id="toggle-ag-new" onclick="toggleCheck('toggle-ag-new','ag-is-new')">
+        <input type="checkbox" id="ag-is-new"/>
+        <div class="toggle-switch"></div>
+        <div>
+          <div class="toggle-label">New Joiner</div>
+          <div class="toggle-sub">Agency gets $15 recruiter reward if targets met</div>
+        </div>
+      </label>
+    </div>
+    <button class="calc-btn" style="margin-top:16px" onclick="calcAgency()">Calculate Agency Earnings →</button>
+  </div>
+
+  <div class="result-panel" id="agency-result">
+    <div class="agency-hero">
+      <div class="ah-label" id="ag-res-name">Agency Earnings</div>
+      <div class="ah-total" id="ag-res-inr">₹0</div>
+      <div class="ah-usd" id="ag-res-usd">$0 USD</div>
+    </div>
+    <div class="section-label">Breakdown</div>
+    <div class="breakdown-grid" id="agency-breakdown"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ SETTINGS TAB -->
+<div class="tab-panel" id="tab-settings">
+  <div class="card">
+    <div class="card-title"><span>⚙️</span> Configuration</div>
+    <div class="settings-row">
+      <div class="setting-item">
+        <div>
+          <label>USD → INR Rate</label>
+          <div class="setting-sub">Used for all INR conversions</div>
+        </div>
+        <input type="number" id="setting-usd-inr" value="75" min="1" step="0.01"/>
+      </div>
+      <div class="setting-item">
+        <div>
+          <label>Gems → USD Divisor</label>
+          <div class="setting-sub">Default: 20,000 gems = $1</div>
+        </div>
+        <input type="number" id="setting-gems-div" value="20000" min="1"/>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+      <span id="save-msg" style="margin-left:12px;font-size:13px;color:var(--green);display:none">✓ Saved!</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📋</span> Talent Revenue Bonus Table</div>
+    <div class="info-box">These bonus values are applied automatically in the calculator. Edit only if the policy has changed.</div>
+    <table class="chart-table" style="font-size:13px">
+      <thead><tr><th>Min Gems</th><th>Max Gems</th><th>Bonus Gems</th></tr></thead>
+      <tbody id="bonus-table-body"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ══ State ══
+let USD_INR = 75;
+let GEMS_DIV = 20000;
+
+const TIERS = [
+  {min:200000,    comm_usd:10,    allow:0,    name:"N1"},
+  {min:500000,    comm_usd:25,    allow:25,   name:"N2"},
+  {min:1000000,   comm_usd:50,    allow:50,   name:"N3"},
+  {min:2000000,   comm_usd:100,   allow:100,  name:"C1"},
+  {min:4000000,   comm_usd:200,   allow:150,  name:"C2"},
+  {min:10000000,  comm_usd:500,   allow:250,  name:"C3"},
+  {min:20000000,  comm_usd:1000,  allow:400,  name:"S1"},
+  {min:40000000,  comm_usd:2000,  allow:800,  name:"S2"},
+  {min:80000000,  comm_usd:4000,  allow:1600, name:"S3"},
+  {min:120000000, comm_usd:6000,  allow:2600, name:"S4"},
+  {min:200000000, comm_usd:10000, allow:3600, name:"S5"},
+  {min:300000000, comm_usd:15000, allow:4800, name:"S6"},
+];
+
+let TALENT_BONUS = [
+  {min:6000000,   bonus:1000000},
+  {min:10000000,  bonus:3000000},
+  {min:20000000,  bonus:8000000},
+  {min:40000000,  bonus:14000000},
+  {min:60000000,  bonus:30000000},
+  {min:100000000, bonus:40000000},
+  {min:150000000, bonus:56000000},
+  {min:200000000, bonus:70000000},
+  {min:300000000, bonus:120000000},
+  {min:500000000, bonus:240000000},
+];
+
+const EXCELLENT_TALENT = [
+  {min:300000000, reward:700},
+  {min:200000000, reward:500},
+  {min:120000000, reward:300},
+  {min:80000000,  reward:200},
+  {min:40000000,  reward:100},
+  {min:20000000,  reward:50},
+  {min:10000000,  reward:25},
+  {min:4000000,   reward:10},
+  {min:2000000,   reward:5},
+];
+
+const CHART_TARGETS = [
+  200000, 500000, 1000000, 2000000, 4000000,
+  5000000, 10000000, 15000000, 20000000, 25000000,
+  30000000, 40000000, 50000000, 60000000, 80000000,
+  100000000, 150000000, 200000000, 300000000, 400000000
+];
+
+// ══ Helpers ══
+function getTier(gems) {
+  let tier = null;
+  for (const t of TIERS) if (gems >= t.min) tier = t;
+  return tier;
+}
+
+function getTalentBonus(gems) {
+  let bonus = 0;
+  for (const b of TALENT_BONUS) if (gems >= b.min) bonus = b.bonus;
+  return bonus;
+}
+
+function getCrownBonus(gems) {
+  if (gems < 10000000) return 0;
+  let b = 0;
+  if (gems >= 3000000) b += 600000;
+  if (gems >= 5000000) b += 400000;
+  return b;
+}
+
+function getNewTalentBonus(gems) {
+  return gems >= 2500000 ? 600000 : 0;
+}
+
+function getExcellentTalentReward(gems) {
+  for (const e of EXCELLENT_TALENT) if (gems >= e.min) return e.reward;
+  return 0;
+}
+
+function fmtGems(g) {
+  if (g >= 10000000) {
+    const cr = g / 10000000;
+    return cr % 1 === 0 ? cr + ' Cr' : cr.toFixed(1) + ' Cr';
+  }
+  if (g >= 100000) return (g / 100000).toFixed(0) + ' L';
+  return (g / 1000).toFixed(0) + 'K';
+}
+
+function fmtINR(v) {
+  if (v >= 100000) return '₹' + (v / 100000).toFixed(2) + 'L';
+  return '₹' + Math.round(v).toLocaleString('en-IN');
+}
+
+function fmtUSD(v) { return '$' + v.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0}); }
+
+// ══ Tab switching ══
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'chart') buildChart();
+  if (name === 'settings') buildBonusTable();
+}
+
+// ══ Toggle ══
+function toggleCheck(itemId, cbId) {
+  const item = document.getElementById(itemId);
+  const cb = document.getElementById(cbId);
+  cb.checked = !cb.checked;
+  item.classList.toggle('checked', cb.checked);
+}
+
+// ══ CALCULATE STREAMER ══
+function calculate() {
+  const name      = document.getElementById('streamer-name').value.trim() || 'Streamer';
+  const gems      = parseFloat(document.getElementById('actual-gems').value) || 0;
+  const bonusGems = parseFloat(document.getElementById('bonus-gems').value) || 0;
+  const hours     = parseFloat(document.getElementById('hours').value) || 0;
+  const days      = parseFloat(document.getElementById('valid-days').value) || 0;
+  const isNew     = document.getElementById('is-newjoiner').checked;
+  const isCrown5  = document.getElementById('is-crown5').checked;
+
+  if (gems === 0) { alert('Please enter gems earned.'); return; }
+
+  const tier = getTier(gems);
+  const gemsCommUSD = gems / GEMS_DIV;
+
+  // Eligibility
+  const hasBasicHours = hours >= 40;
+  const hasBasicDays  = days >= (isNew ? 10 : 15);
+  const has60hrs      = hours >= 60;
+  const basicElig     = hasBasicHours && hasBasicDays;
+
+  const allowanceUSD = basicElig ? (tier ? tier.allow : 0) : 0;
+
+  // Bonus (mutually exclusive)
+  let bonusType = 'None', bonusGemsFinal = 0;
+  const crownB  = isCrown5 && has60hrs ? getCrownBonus(gems) : 0;
+  const talentB = has60hrs ? getTalentBonus(gems) : 0;
+  const newB    = isNew && basicElig ? getNewTalentBonus(gems) : 0;
+
+  const bestBonus = Math.max(crownB, talentB, newB);
+  if (bestBonus > 0) {
+    if (bestBonus === crownB && isCrown5) bonusType = 'Crown Bonus';
+    else if (bestBonus === talentB) bonusType = 'Talent Revenue Bonus';
+    else bonusType = 'New Talent Bonus';
+    bonusGemsFinal = bestBonus;
+  }
+
+  const bonusFromActivitiesUSD = bonusGems / GEMS_DIV;
+  const bonusFinalUSD = bonusGemsFinal / GEMS_DIV;
+  const totalUSD = gemsCommUSD + allowanceUSD + bonusFinalUSD + bonusFromActivitiesUSD;
+  const totalINR = totalUSD * USD_INR;
+
+  // ── Render ──
+  document.getElementById('res-name').textContent = name;
+  document.getElementById('res-inr').textContent = fmtINR(totalINR);
+  document.getElementById('res-usd').textContent = fmtUSD(totalUSD) + ' USD';
+  document.getElementById('res-tier').textContent = tier ? tier.name + ' Tier' : 'Below N1';
+
+  // Eligibility chips
+  const eligRow = document.getElementById('elig-row');
+  eligRow.innerHTML = '';
+  const chips = [
+    { ok: hasBasicHours, label: hours + ' hrs ' + (hasBasicHours ? '✓' : '✗ (need 40)') },
+    { ok: hasBasicDays,  label: days + ' days ' + (hasBasicDays ? '✓' : '✗ (need ' + (isNew?'10':'15') + ')') },
+    { ok: basicElig,     label: basicElig ? 'Allowance Eligible' : 'No Allowance' },
+    { ok: has60hrs,      label: has60hrs ? '60hrs Bonus Eligible' : 'No Bonus (need 60hrs)', warn: !has60hrs && hours >= 40 },
+  ];
+  chips.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'elig-chip ' + (c.ok ? 'ok' : c.warn ? 'warn' : 'bad');
+    el.textContent = c.label;
+    eligRow.appendChild(el);
+  });
+
+  // Breakdown cards
+  const bg = document.getElementById('breakdown-grid');
+  bg.innerHTML = '';
+  const cards = [
+    { label: 'Gems Commission', usd: gemsCommUSD, note: tier?.name + ' tier — based on gems earned', highlight: false },
+    { label: 'Basic Allowance', usd: allowanceUSD, note: basicElig ? tier?.name + ' tier — hours & days met' : 'Not eligible', highlight: false },
+    { label: bonusType !== 'None' ? bonusType : 'Bonus', usd: bonusFinalUSD, note: bonusType !== 'None' ? bonusType + ' applied' : 'Not eligible', highlight: bonusFinalUSD > 0 },
+    { label: 'Activity Bonus', usd: bonusFromActivitiesUSD, note: bonusFromActivitiesUSD > 0 ? 'From in-app activities' : 'No activity bonus', highlight: false },
+  ];
+  cards.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'breakdown-card' + (c.highlight ? ' highlight' : '');
+    el.innerHTML = `
+      <div class="bc-label">${c.label}</div>
+      <div class="bc-usd">${fmtUSD(c.usd)}</div>
+      <div class="bc-inr">${fmtINR(c.usd * USD_INR)}</div>
+      <div class="bc-note">${c.note}</div>`;
+    bg.appendChild(el);
+  });
+
+  // Total card
+  const totalCard = document.createElement('div');
+  totalCard.className = 'breakdown-card highlight';
+  totalCard.style.gridColumn = '1 / -1';
+  totalCard.style.background = 'linear-gradient(135deg, #3a0025, #5a0040)';
+  totalCard.style.border = 'none';
+  totalCard.innerHTML = `
+    <div class="bc-label" style="color:rgba(255,255,255,0.6)">Total Payout</div>
+    <div class="bc-usd" style="color:#fff;font-size:26px">${fmtINR(totalINR)}</div>
+    <div class="bc-inr" style="color:rgba(255,255,255,0.7)">${fmtUSD(totalUSD)} USD</div>`;
+  bg.appendChild(totalCard);
+
+  document.getElementById('result-panel').classList.add('show');
+  document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ══ AGENCY CALCULATOR ══
+function calcAgency() {
+  const name  = document.getElementById('ag-streamer-name').value.trim() || 'Streamer';
+  const gems  = parseFloat(document.getElementById('ag-gems').value) || 0;
+  const hours = parseFloat(document.getElementById('ag-hours').value) || 0;
+  const days  = parseFloat(document.getElementById('ag-days').value) || 0;
+  const isNew = document.getElementById('ag-is-new').checked;
+
+  if (gems === 0) { alert('Please enter gems earned.'); return; }
+
+  const basicElig = hours >= 40 && days >= (isNew ? 10 : 15);
+
+  // 20% gems commission
+  const agCommGems = gems * 0.20;
+  const agCommUSD  = agCommGems / GEMS_DIV;
+
+  // Recruiter reward
+  const recruiterUSD = (isNew && basicElig && gems >= 200000) ? 15 : 0;
+
+  // Excellent talent reward
+  const excellentUSD = getExcellentTalentReward(gems);
+
+  const totalUSD = agCommUSD + recruiterUSD + excellentUSD;
+  const totalINR = totalUSD * USD_INR;
+
+  document.getElementById('ag-res-name').textContent = 'Agency Earnings — ' + name;
+  document.getElementById('ag-res-inr').textContent  = fmtINR(totalINR);
+  document.getElementById('ag-res-usd').textContent  = fmtUSD(totalUSD) + ' USD';
+
+  const ab = document.getElementById('agency-breakdown');
+  ab.innerHTML = '';
+  const cards = [
+    { label: '20% Gems Commission', usd: agCommUSD,    note: '20% of ' + fmtGems(gems) + ' ÷ 20,000' },
+    { label: 'Recruiter Reward',    usd: recruiterUSD, note: isNew ? (recruiterUSD > 0 ? 'New joiner eligible ✓' : 'Targets not met') : 'Not a new joiner' },
+    { label: 'Excellent Talent',    usd: excellentUSD, note: excellentUSD > 0 ? fmtGems(gems) + ' milestone' : 'Threshold not reached' },
+  ];
+  cards.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'breakdown-card';
+    el.innerHTML = `
+      <div class="bc-label">${c.label}</div>
+      <div class="bc-usd">${fmtUSD(c.usd)}</div>
+      <div class="bc-inr">${fmtINR(c.usd * USD_INR)}</div>
+      <div class="bc-note">${c.note}</div>`;
+    ab.appendChild(el);
+  });
+
+  const totalCard = document.createElement('div');
+  totalCard.className = 'breakdown-card';
+  totalCard.style.gridColumn = '1 / -1';
+  totalCard.style.background = 'linear-gradient(135deg, #1a0050, #3a0080)';
+  totalCard.style.border = 'none';
+  totalCard.innerHTML = `
+    <div class="bc-label" style="color:rgba(255,255,255,0.6)">Total Agency Earnings</div>
+    <div class="bc-usd" style="color:#fff;font-size:26px">${fmtINR(totalINR)}</div>
+    <div class="bc-inr" style="color:rgba(255,255,255,0.7)">${fmtUSD(totalUSD)} USD</div>`;
+  ab.appendChild(totalCard);
+
+  document.getElementById('agency-result').classList.add('show');
+  document.getElementById('agency-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ══ SALARY CHART ══
+function buildChart() {
+  const tbody = document.getElementById('chart-tbody');
+  tbody.innerHTML = '';
+  CHART_TARGETS.forEach(gems => {
+    const tier = getTier(gems);
+    const commUSD    = gems / GEMS_DIV;
+    const allowUSD   = tier ? tier.allow : 0;
+    const crownB     = gems >= 10000000 ? getCrownBonus(gems) : 0;
+    const talentB    = getTalentBonus(gems);
+    const bonusGems  = Math.max(crownB, talentB);
+    const bonusUSD   = bonusGems / GEMS_DIV;
+    const totalUSD   = commUSD + allowUSD + bonusUSD;
+    const totalINR   = totalUSD * USD_INR;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="gems-col">${fmtGems(gems)}</td>
+      <td class="tier-col">${tier ? tier.name : '-'}</td>
+      <td class="comm-col">${fmtUSD(commUSD)}</td>
+      <td class="allow-col">${allowUSD > 0 ? fmtUSD(allowUSD) : '—'}</td>
+      <td class="bonus-col">${bonusUSD > 0 ? fmtUSD(bonusUSD) : '—'}</td>
+      <td class="tusd-col">${fmtUSD(totalUSD)}</td>
+      <td class="tinr-col">${fmtINR(totalINR)}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ══ BONUS TABLE IN SETTINGS ══
+function buildBonusTable() {
+  const tbody = document.getElementById('bonus-table-body');
+  tbody.innerHTML = '';
+  TALENT_BONUS.forEach((b, i) => {
+    const maxGems = i < TALENT_BONUS.length - 1 ? TALENT_BONUS[i+1].min - 1 : '∞';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${fmtGems(b.min)}</td>
+      <td>${typeof maxGems === 'number' ? fmtGems(maxGems) : '∞'}</td>
+      <td style="color:var(--gold);font-weight:700">${fmtGems(b.bonus)}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ══ SETTINGS ══
+function saveSettings() {
+  const rate = parseFloat(document.getElementById('setting-usd-inr').value);
+  const div  = parseFloat(document.getElementById('setting-gems-div').value);
+  if (rate > 0) USD_INR = rate;
+  if (div > 0)  GEMS_DIV = div;
+  const msg = document.getElementById('save-msg');
+  msg.style.display = 'inline';
+  setTimeout(() => msg.style.display = 'none', 2000);
+}
+
+// ══ DOWNLOAD BREAKDOWN ══
+function downloadBreakdown() {
+  const name     = document.getElementById('res-name').textContent;
+  const totalINR = document.getElementById('res-inr').textContent;
+  const totalUSD = document.getElementById('res-usd').textContent;
+  const tier     = document.getElementById('res-tier').textContent;
+  const now      = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+
+  // Collect breakdown cards — no formula notes, clean labels only
+  const cards = document.querySelectorAll('#breakdown-grid .breakdown-card');
+  let rowsHTML = '';
+  cards.forEach(card => {
+    const label = card.querySelector('.bc-label')?.textContent || '';
+    const usd   = card.querySelector('.bc-usd')?.textContent || '';
+    const inr   = card.querySelector('.bc-inr')?.textContent || '';
+    if (label && usd && !card.style.gridColumn) {
+      rowsHTML += `
+        <tr>
+          <td style="padding:11px 16px;border-bottom:1px solid #f0d8e8;font-weight:600;color:#3a0025;font-size:14px">${label}</td>
+          <td style="padding:11px 16px;border-bottom:1px solid #f0d8e8;color:#1a5cbf;font-weight:700;text-align:right;font-size:14px">${usd}</td>
+          <td style="padding:11px 16px;border-bottom:1px solid #f0d8e8;color:#00875a;font-weight:700;text-align:right;font-size:14px">${inr}</td>
+        </tr>`;
+    }
+  });
+
+  // Eligibility chips
+  const chips = document.querySelectorAll('#elig-row .elig-chip');
+  let eligHTML = '';
+  chips.forEach(chip => {
+    const ok   = chip.classList.contains('ok');
+    const warn = chip.classList.contains('warn');
+    const bg   = ok ? '#e6f7f0' : warn ? '#fff8e6' : '#fff0f0';
+    const col  = ok ? '#00875a' : warn ? '#b07800' : '#cc0000';
+    eligHTML += `<span style="display:inline-block;background:${bg};color:${col};padding:5px 13px;border-radius:50px;font-size:12px;font-weight:600;margin:3px">${chip.textContent}</span>`;
+  });
+
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Salary Breakdown — ${name}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; color: #1e0015; }
+
+  /* Watermark */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 120px,
+        rgba(200,0,110,0.055) 120px,
+        rgba(200,0,110,0.055) 121px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wm-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .wm-text {
+    position: absolute;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: rgba(200,0,110,0.10);
+    white-space: nowrap;
+    user-select: none;
+    transform: rotate(-35deg);
+    transform-origin: center center;
+  }
+  .page { max-width: 680px; margin: 0 auto; padding: 40px 32px; position: relative; z-index: 2; }
+  @media print {
+    .page { padding: 24px; }
+    .wm-layer { position: fixed; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Watermark layer -->
+<div class="wm-layer" id="wm"></div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div style="background:linear-gradient(135deg,#8b0050,#c8006e,#e8006a);border-radius:14px;padding:26px 28px;margin-bottom:24px;position:relative;overflow:hidden">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:3px">💎 Shalini Agency</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.75)">StreamKar Salary Breakdown  •  +91 9011846499</div>
+    <div style="position:absolute;top:16px;right:20px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:5px 13px;font-size:12px;color:#fff">${now}</div>
+  </div>
+
+  <!-- Streamer summary -->
+  <div style="background:#3a0025;border-radius:14px;padding:24px 28px;margin-bottom:22px;text-align:center">
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">${name} — ${tier}</div>
+    <div style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:#fff;letter-spacing:-1px">${totalINR}</div>
+    <div style="font-size:17px;color:#e8a020;margin-top:5px;font-weight:600">${totalUSD}</div>
+  </div>
+
+  <!-- Eligibility -->
+  <div style="margin-bottom:20px">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#7a4060;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Eligibility Status</div>
+    <div>${eligHTML}</div>
+  </div>
+
+  <!-- Breakdown table -->
+  <div style="margin-bottom:24px">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#7a4060;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Salary Breakdown</div>
+    <table style="width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid #e8d0de">
+      <thead>
+        <tr style="background:#3a0025">
+          <th style="padding:11px 16px;color:#fff;font-size:13px;font-weight:700;text-align:left;letter-spacing:0.4px">Component</th>
+          <th style="padding:11px 16px;color:#fff;font-size:13px;font-weight:700;text-align:right;letter-spacing:0.4px">USD</th>
+          <th style="padding:11px 16px;color:#fff;font-size:13px;font-weight:700;text-align:right;letter-spacing:0.4px">INR</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHTML}</tbody>
+      <tfoot>
+        <tr style="background:linear-gradient(135deg,#3a0025,#5a0040)">
+          <td style="padding:13px 16px;color:#fff;font-weight:800;font-size:15px">Total Payout</td>
+          <td style="padding:13px 16px;color:rgba(255,255,255,0.8);font-weight:700;text-align:right;font-size:14px">${totalUSD}</td>
+          <td style="padding:13px 16px;color:#e8a020;font-weight:800;font-size:17px;text-align:right">${totalINR}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Disclaimer -->
+  <div style="background:#fffbe6;border:1.5px solid #ffe08a;border-radius:10px;padding:16px 18px;margin-bottom:22px">
+    <div style="font-weight:700;color:#b07800;font-size:13px;margin-bottom:6px">⚠️ DISCLAIMER — ESTIMATE ONLY</div>
+    <div style="font-size:12px;color:#7a5c00;line-height:1.75">
+      This salary breakdown is an <strong>estimate only</strong> generated by Shalini Agency's internal calculator.
+      <strong>Actual payout may differ</strong> based on StreamKar's official policies, platform rules, bonus eligibility
+      verification, TDS/tax deductions, refund adjustments, and any policy changes made by StreamKar at their discretion.
+      Final payment is determined solely by <strong>StreamKar's system calculations</strong> and official commission sheets.
+      Shalini Agency is not responsible for any discrepancy between this estimate and actual payout received.
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;font-size:12px;color:#7a4060;border-top:1px solid #e8d0de;padding-top:14px">
+    Generated by Shalini Agency Calculator  •  +91 9011846499  •  ${now}
+  </div>
+
+</div>
+
+<script>
+  // Build watermark tiles programmatically so they cover the full page
+  const wm = document.getElementById('wm');
+  const W = window.screen.width, H = window.screen.height;
+  for (let y = -100; y < H + 200; y += 160) {
+    for (let x = -100; x < W + 200; x += 340) {
+      const d1 = document.createElement('div');
+      d1.className = 'wm-text';
+      d1.style.cssText = 'font-size:32px;top:' + y + 'px;left:' + x + 'px';
+      d1.textContent = 'Shalini Agency';
+      wm.appendChild(d1);
+      const d2 = document.createElement('div');
+      d2.className = 'wm-text';
+      d2.style.cssText = 'font-size:18px;top:' + (y+42) + 'px;left:' + (x+30) + 'px';
+      d2.textContent = '+91 9011846499';
+      wm.appendChild(d2);
+    }
+  }
+  window.onload = function(){ window.print(); };
+<\/script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.log('SW error:', err));
+    });
+  }
+</script>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `SalaryBreakdown_${name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Init chart on load if needed
+buildChart();
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.log('SW error:', err));
+    });
+  }
+</script>
+</body>
+</html>
