@@ -2,12 +2,12 @@
   "name": "Shalini Agency — StreamKar Calculator",
   "short_name": "SK Calculator",
   "description": "StreamKar Salary & Commission Calculator by Shalini Agency",
-  "start_url": "/index.html",
+  "start_url": "/skSalaryCalc/index.html",
   "display": "standalone",
   "background_color": "#3a0025",
   "theme_color": "#c8006e",
   "orientation": "portrait-primary",
-  "scope": "/",
+  "scope": "/skSalaryCalc/",
   "lang": "en",
   "categories": ["finance", "utilities", "business"],
   "icons": [
@@ -20,20 +20,19 @@
     { "src": "icons/icon-384x384.png", "sizes": "384x384", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
-  "screenshots": [],
   "shortcuts": [
     {
       "name": "Salary Calculator",
       "short_name": "Calculator",
       "description": "Calculate streamer salary",
-      "url": "/index.html#calculator",
+      "url": "/skSalaryCalc/index.html",
       "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
     },
     {
       "name": "Salary Chart",
       "short_name": "Chart",
       "description": "View salary chart",
-      "url": "/index.html#chart",
+      "url": "/skSalaryCalc/index.html",
       "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
     }
   ]

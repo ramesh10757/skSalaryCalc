@@ -1,9 +1,11 @@
-const CACHE_NAME = 'shalini-agency-v1';
+const CACHE_NAME = 'shalini-agency-v2';
+const BASE = '/skSalaryCalc/';
 const ASSETS = [
-  './index.html',
-  './manifest.json',
-  './icons/icon-192x192.png',
-  './icons/icon-512x512.png'
+  BASE,
+  BASE + 'index.html',
+  BASE + 'manifest.json',
+  BASE + 'icons/icon-192x192.png',
+  BASE + 'icons/icon-512x512.png'
 ];
 
 self.addEventListener('install', function(event) {
@@ -28,9 +30,7 @@ self.addEventListener('activate', function(event) {
 });
 
 self.addEventListener('fetch', function(event) {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
     caches.match(event.request).then(function(cached) {
       if (cached) return cached;
@@ -43,7 +43,8 @@ self.addEventListener('fetch', function(event) {
         }
         return response;
       }).catch(function() {
-        return caches.match('./index.html');
+        // Fallback to index for any navigation request
+        return caches.match(BASE + 'index.html');
       });
     })
   );
