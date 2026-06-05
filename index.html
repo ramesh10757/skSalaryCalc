@@ -13,11 +13,6 @@
 <meta name="description" content="StreamKar Salary & Commission Calculator by Shalini Agency"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icons/icon-152x152.png"/>
-<link rel="apple-touch-icon" sizes="72x72"   href="icons/icon-72x72.png"/>
-<link rel="apple-touch-icon" sizes="96x96"   href="icons/icon-96x96.png"/>
-<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128x128.png"/>
-<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png"/>
-<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png"/>
 <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png"/>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png"/>
 <link rel="shortcut icon" href="icons/favicon.ico"/>
@@ -495,10 +490,44 @@ input:focus, select:focus {
   letter-spacing: 1px;
   margin: 20px 0 10px;
 }
+
+.install-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #1a0050, #3a0080);
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.install-banner .install-text { color: #fff; font-size: 14px; font-weight: 600; }
+.install-banner .install-text span { color: #a0e0ff; font-size: 12px; display: block; margin-top: 1px; }
+.install-action-btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-family: "Syne", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 </style>
 </head>
 <body>
 
+<div class="install-banner" id="install-btn">
+  <div class="install-text">
+    📱 Install App
+    <span>Add to Home Screen for quick access</span>
+  </div>
+  <button class="install-action-btn" onclick="installApp()">Install</button>
+</div>
 <header>
   <div class="header-inner">
     <div class="header-top">
@@ -1126,6 +1155,33 @@ function downloadBreakdown() {
     .page { padding: 24px; }
     .wm-layer { position: fixed; }
   }
+
+.install-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #1a0050, #3a0080);
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.install-banner .install-text { color: #fff; font-size: 14px; font-weight: 600; }
+.install-banner .install-text span { color: #a0e0ff; font-size: 12px; display: block; margin-top: 1px; }
+.install-action-btn {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-family: "Syne", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 </style>
 </head>
 <body>
@@ -1216,16 +1272,6 @@ function downloadBreakdown() {
   }
   window.onload = function(){ window.print(); };
 <\/script>
-
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then(reg => console.log('SW registered:', reg.scope))
-        .catch(err => console.log('SW error:', err));
-    });
-  }
-</script>
 </body>
 </html>`;
 
@@ -1243,12 +1289,36 @@ buildChart();
 </script>
 
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then(reg => console.log('SW registered:', reg.scope))
-        .catch(err => console.log('SW error:', err));
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("sw.js", {scope: "./"})
+        .then(function(reg) { console.log("SW registered:", reg.scope); })
+        .catch(function(err) { console.log("SW error:", err); });
     });
+  }
+
+  // PWA Install prompt
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var btn = document.getElementById("install-btn");
+    if (btn) { btn.style.display = "flex"; }
+  });
+  window.addEventListener("appinstalled", function() {
+    var btn = document.getElementById("install-btn");
+    if (btn) { btn.style.display = "none"; }
+    deferredPrompt = null;
+  });
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(r) {
+        deferredPrompt = null;
+        var btn = document.getElementById("install-btn");
+        if (btn) { btn.style.display = "none"; }
+      });
+    }
   }
 </script>
 </body>
