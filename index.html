@@ -492,40 +492,22 @@ input:focus, select:focus {
 }
 
 .install-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: linear-gradient(135deg, #1a0050, #3a0080);
-  padding: 12px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 999;
+  display: none; align-items: center; justify-content: space-between;
+  gap: 12px; background: linear-gradient(135deg, #1a0050, #3a0080);
+  padding: 12px 20px; position: sticky; top: 0; z-index: 999;
 }
 .install-banner .install-text { color: #fff; font-size: 14px; font-weight: 600; }
 .install-banner .install-text span { color: #a0e0ff; font-size: 12px; display: block; margin-top: 1px; }
 .install-action-btn {
-  background: var(--pink);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  padding: 8px 18px;
-  font-family: "Syne", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-</style>
+  background: var(--pink); color: #fff; border: none; border-radius: 50px;
+  padding: 8px 18px; font-family: "Syne", sans-serif; font-size: 13px;
+  font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}</style>
 </head>
 <body>
 
 <div class="install-banner" id="install-btn">
-  <div class="install-text">
-    📱 Install App
-    <span>Add to Home Screen for quick access</span>
-  </div>
+  <div class="install-text">📱 Install App<span>Add to Home Screen for quick access</span></div>
   <button class="install-action-btn" onclick="installApp()">Install</button>
 </div>
 <header>
@@ -805,11 +787,11 @@ function getTalentBonus(gems) {
 }
 
 function getCrownBonus(gems) {
-  if (gems < 10000000) return 0;
-  let b = 0;
-  if (gems >= 3000000) b += 600000;
-  if (gems >= 5000000) b += 400000;
-  return b;
+  // Returns USD directly ($30 or $50)
+  // Crown Level 5+, requires 60hrs + 15 valid days
+  if (gems >= 5000000) return 50;   // ≥ 50 lakhs (50,00,000) → $50
+  if (gems >= 3000000) return 30;   // ≥ 30 lakhs (30,00,000) → $30
+  return 0;
 }
 
 function getNewTalentBonus(gems) {
@@ -878,23 +860,38 @@ function calculate() {
 
   const allowanceUSD = basicElig ? (tier ? tier.allow : 0) : 0;
 
-  // Bonus (mutually exclusive)
-  let bonusType = 'None', bonusGemsFinal = 0;
-  const crownB  = isCrown5 && has60hrs ? getCrownBonus(gems) : 0;
-  const talentB = has60hrs ? getTalentBonus(gems) : 0;
-  const newB    = isNew && basicElig ? getNewTalentBonus(gems) : 0;
+  // Bonus logic:
+  // Crown Bonus + Talent Revenue Bonus CAN BOTH apply if criteria met
+  // New Talent Bonus applies only to new joiners (separate)
+  const has15days = days >= 15;
 
-  const bestBonus = Math.max(crownB, talentB, newB);
-  if (bestBonus > 0) {
-    if (bestBonus === crownB && isCrown5) bonusType = 'Crown Bonus';
-    else if (bestBonus === talentB) bonusType = 'Talent Revenue Bonus';
-    else bonusType = 'New Talent Bonus';
-    bonusGemsFinal = bestBonus;
+  let bonusType = 'None';
+  let crownBonusUSD = 0;
+  let talentBonusUSD = 0;
+  let newTalentBonusUSD = 0;
+
+  if (isNew && basicElig) {
+    // New joiner — only new talent bonus applies
+    newTalentBonusUSD = getNewTalentBonus(gems) / GEMS_DIV;
+    if (newTalentBonusUSD > 0) bonusType = 'New Talent Bonus';
+  } else {
+    // Crown Bonus — flat USD, requires Crown toggle + 60hrs + 15 days
+    if (isCrown5 && has60hrs && has15days) {
+      crownBonusUSD = getCrownBonus(gems); // returns $30 or $50 directly
+    }
+    // Talent Revenue Bonus — requires 60hrs
+    if (has60hrs) {
+      talentBonusUSD = getTalentBonus(gems) / GEMS_DIV;
+    }
+    if (crownBonusUSD > 0 && talentBonusUSD > 0) bonusType = 'Crown + Talent Bonus';
+    else if (crownBonusUSD > 0) bonusType = 'Crown Bonus';
+    else if (talentBonusUSD > 0) bonusType = 'Talent Revenue Bonus';
   }
 
+  const bonusUSDFinal = crownBonusUSD + talentBonusUSD + newTalentBonusUSD;
+
   const bonusFromActivitiesUSD = bonusGems / GEMS_DIV;
-  const bonusFinalUSD = bonusGemsFinal / GEMS_DIV;
-  const totalUSD = gemsCommUSD + allowanceUSD + bonusFinalUSD + bonusFromActivitiesUSD;
+  const totalUSD = gemsCommUSD + allowanceUSD + bonusUSDFinal + bonusFromActivitiesUSD;
   const totalINR = totalUSD * USD_INR;
 
   // ── Render ──
@@ -923,10 +920,12 @@ function calculate() {
   const bg = document.getElementById('breakdown-grid');
   bg.innerHTML = '';
   const cards = [
-    { label: 'Gems Commission', usd: gemsCommUSD, note: tier?.name + ' tier — based on gems earned', highlight: false },
-    { label: 'Basic Allowance', usd: allowanceUSD, note: basicElig ? tier?.name + ' tier — hours & days met' : 'Not eligible', highlight: false },
-    { label: bonusType !== 'None' ? bonusType : 'Bonus', usd: bonusFinalUSD, note: bonusType !== 'None' ? bonusType + ' applied' : 'Not eligible', highlight: bonusFinalUSD > 0 },
-    { label: 'Activity Bonus', usd: bonusFromActivitiesUSD, note: bonusFromActivitiesUSD > 0 ? 'From in-app activities' : 'No activity bonus', highlight: false },
+    { label: 'Gems Commission',       usd: gemsCommUSD,          note: tier?.name + ' tier — based on gems earned', highlight: false },
+    { label: 'Basic Allowance',       usd: allowanceUSD,         note: basicElig ? tier?.name + ' tier — hours & days met' : 'Not eligible', highlight: false },
+    { label: 'Crown Bonus',           usd: crownBonusUSD,        note: crownBonusUSD > 0 ? (crownBonusUSD === 50 ? '≥50L gems — Crown 5+' : '≥30L gems — Crown 5+') : 'Not applicable', highlight: crownBonusUSD > 0 },
+    { label: 'Talent Revenue Bonus',  usd: talentBonusUSD,       note: talentBonusUSD > 0 ? 'Slab bonus — 60hrs met' : 'Not eligible', highlight: talentBonusUSD > 0 },
+    { label: 'New Talent Bonus',      usd: newTalentBonusUSD,    note: newTalentBonusUSD > 0 ? 'New joiner milestone met' : 'Not applicable', highlight: newTalentBonusUSD > 0 },
+    { label: 'Activity Bonus',        usd: bonusFromActivitiesUSD, note: bonusFromActivitiesUSD > 0 ? 'From in-app activities' : 'No activity bonus', highlight: false },
   ];
   cards.forEach(c => {
     const el = document.createElement('div');
@@ -1157,32 +1156,17 @@ function downloadBreakdown() {
   }
 
 .install-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: linear-gradient(135deg, #1a0050, #3a0080);
-  padding: 12px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 999;
+  display: none; align-items: center; justify-content: space-between;
+  gap: 12px; background: linear-gradient(135deg, #1a0050, #3a0080);
+  padding: 12px 20px; position: sticky; top: 0; z-index: 999;
 }
 .install-banner .install-text { color: #fff; font-size: 14px; font-weight: 600; }
 .install-banner .install-text span { color: #a0e0ff; font-size: 12px; display: block; margin-top: 1px; }
 .install-action-btn {
-  background: var(--pink);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  padding: 8px 18px;
-  font-family: "Syne", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-</style>
+  background: var(--pink); color: #fff; border: none; border-radius: 50px;
+  padding: 8px 18px; font-family: "Syne", sans-serif; font-size: 13px;
+  font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}</style>
 </head>
 <body>
 
@@ -1296,28 +1280,21 @@ buildChart();
         .catch(function(err) { console.log("SW error:", err); });
     });
   }
-
-  // PWA Install prompt
   let deferredPrompt;
   window.addEventListener("beforeinstallprompt", function(e) {
-    e.preventDefault();
-    deferredPrompt = e;
+    e.preventDefault(); deferredPrompt = e;
     var btn = document.getElementById("install-btn");
-    if (btn) { btn.style.display = "flex"; }
+    if (btn) btn.style.display = "flex";
   });
   window.addEventListener("appinstalled", function() {
     var btn = document.getElementById("install-btn");
-    if (btn) { btn.style.display = "none"; }
+    if (btn) btn.style.display = "none";
     deferredPrompt = null;
   });
   function installApp() {
     if (deferredPrompt) {
       deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function(r) {
-        deferredPrompt = null;
-        var btn = document.getElementById("install-btn");
-        if (btn) { btn.style.display = "none"; }
-      });
+      deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
     }
   }
 </script>
