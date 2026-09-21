@@ -48,7 +48,3 @@ The app works fully **offline** after first load.
 - **Settings** — Configurable USD/INR rate
 - **Offline support** — Works without internet after first load
 - **Installable** — Add to home screen on any device
-
-## 📞 Contact
-
-**Shalini Agency** | +91 9011846499
